@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: tlc-local-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tlc_user
+      POSTGRES_PASSWORD: tlc_secure_password
+      POSTGRES_DB: tlc_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tlc_user -d tlc_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - tlc-network
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: tlc-local-backend
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      APP_ENV: "development"
+      DB_HOST: "database"
+      DB_PORT: "5432"
+      DB_USER: "tlc_user"
+      DB_PASSWORD: "tlc_secure_password"
+      DB_NAME: "tlc_db"
+      DB_SSLMODE: "disable"
+    ports:
+      - "8080:8080"
+    networks:
+      - tlc-network
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: tlc-local-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      PORT: "3000"
+      BACKEND_URL: "http://backend:8080"
+    ports:
+      - "3000:3000"
+    networks:
+      - tlc-network
+
+volumes:
+  pgdata:
+    driver: local
+
+networks:
+  tlc-network:
+    driver: bridge

@@ -1,0 +1,30 @@
+# Compiled binaries & dependencies
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Docker & OS
+.DS_Store
+Thumbs.db
+*.log
+docker-data/

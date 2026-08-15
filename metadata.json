@@ -1,0 +1,6 @@
+{
+  "name": "Digital Business Card & Zoho CRM",
+  "description": "Blinq-inspired digital business card suite featuring client login & registration, multi-card management (Work/Personal/Consulting), NFC tap sharing, phone mockup preview, Apple & Google Wallet passes, and Zoho CRM lead syncing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
